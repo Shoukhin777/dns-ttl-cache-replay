@@ -1,0 +1,21 @@
+# DNS TTL Cache Replay
+
+> Replay DNS cache decisions over synthetic lookup events to study TTL expiry and stale answer windows.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Ordered lookup events with nondecreasing integer timestamps, normalized synthetic name and candidate authoritative answer plus TTL.
+- Output: Per-query cache hit or miss, selected answer, expiry time, authoritative-answer mismatch and summary counts.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Single cache model, fixed authoritative observations supplied by caller; no real DNS requests, resolver behavior, negative-cache SOA rules, prefetch, eviction or DNSSEC. A mismatch is not evidence of an actual outage.
